@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Cyber Safety Awareness</title>
+
+<style>
+
+:root {
+
+  --bg-dark: #020612;
+
+  --bg-card: rgba(255,255,255,0.08);
+
+  --accent: #00eaff;
+
+  --accent2: #a259ff;
+
+  --text: #eaf9ff;
+
+}
+
+body {
+
+  margin: 0;
+
+  font-family: Poppins, sans-serif;
+
+  color: var(--text);
+
+  background: linear-gradient(135deg,#020612,#061529,#041d32);
+
+  overflow-x: hidden;
+
+}
+
+.light-mode {
+
+  background: #f2f6ff;
+
+  color: #000;
+
+}
+
+/* HEADER */
+
+.site-header { text-align: center; margin: 20px 0; }
+
+#title {
+
+  font-size: 38px;
+
+  font-weight: 700;
+
+  color: var(--accent);
+
+  text-shadow: 0 0 15px var(--accent);
+
+}
+
+.subtitle { margin-top: -10px; font-size: 16px; opacity: 0.8; }
+
+.controls {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap:12px;
+
+  margin-top: 12px;
+
+}
+
+input {
+
+  padding: 8px 12px;
+
+  font-size: 15px;
+
+  border-radius: 8px;
+
+  border: none;
+
+  outline: none;
+
+}
+
+button {
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  background: var(--accent);
+
+  border: none;
+
+  cursor: pointer;
+
+  font-weight: 600;
+
+}
+
+/* CARDS */
+
+.cards {
+
+  display: grid;
+
+  gap: 16px;
+
+  padding: 20px;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+}
+
+.card {
+
+  background: var(--bg-card);
+
+  border-radius: 16px;
+
+  padding: 12px;
+
+  backdrop-filter: blur(14px);
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition: transform .3s;
+
+}
+
+.card::before {
+
+  content: "";
+
+  position: absolute;
+
+  top: -2px; left: -2px;
+
+  width: calc(100% + 4px); height: calc(100% + 4px);
+
+  border-radius: 18px;
+
+  background: linear-gradient(120deg, var(--accent), var(--accent2), var(--accent));
+
+  background-size: 300% 300%;
+
+  animation: neon 4s linear infinite;
+
+  z-index: -1;
+
+  filter: blur(6px);
+
+  opacity: 0.7;
+
+}
+
+@keyframes neon {
+
+  0% { background-position: 0% 50%; }
+
+  50% { background-position: 100% 50%; }
+
+  100% { background-position: 0% 50%; }
+
+}
+
+.card:hover { transform: translateY(-6px); }
+
+.card-toggle {
+
+  width: 100%;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  background: none;
+
+  border: none;
+
+  font-size: 19px;
+
+  color: inherit;
+
+  cursor: pointer;
+
+}
+
+.chev { color: var(--accent); transition: .25s; }
+
+.card.expanded .chev { transform: rotate(90deg); }
+
+.card-body {
+
+  font-size: 15px;
+
+  padding: 8px 3px;
+
+  animation: slide .35s ease;
+
+}
+
+@keyframes slide {
+
+  from { opacity: 0; transform: translateY(-6px); }
+
+  to { opacity: 1; }
+
+}
+
+/* PRECAUTIONS SECTION */
+
+.precautions {
+
+  background: rgba(0,0,0,0.35);
+
+  border-radius: 16px;
+
+  margin: 25px;
+
+  padding: 20px;
+
+  backdrop-filter: blur(12px);
+
+}
+
+.precautions h2 {
+
+  color: var(--accent);
+
+  text-align: center;
+
+}
+
+.precautions ul {
+
+  font-size: 17px;
+
+  line-height: 1.6;
+
+}
+
+/* FOOTER */
+
+.site-footer {
+
+  text-align: center;
+
+  margin: 20px;
+
+  font-size: 18px;
+
+  color: var(--accent);
+
+  letter-spacing: 2px;
+
+}
+
+/* PARTICLES */
+
+#particles {
+
+  position: fixed;
+
+  top: 0; left: 0;
+
+  width: 100vw; height: 100vh;
+
+  pointer-events: none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+  <h1 id="title"></h1>
+
+  <p class="subtitle">Cyber Security Terms • Explanation • Precautions</p>
+
+  <div class="controls">
+
+    <input id="search" type="search" placeholder="Search cyber term...">
+
+    <button id="clear">Clear</button>
+
+    <button id="modeToggle">Mode</button>
+
+  </div>
+
+</header>
+
+<canvas id="particles"></canvas>
+
+<main>
+
+<section id="cards" class="cards">
+
+  <!-- CARD 1 -->
+
+  <article class="card" data-term="phishing">
+
+    <button class="card-toggle">
+
+      <h3>Phishing</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      <p><b>Meaning:</b> Fake messages trying to steal information.</p>
+
+      <p><b>Precautions:</b></p>
+
+      <ul>
+
+        <li>Avoid unknown links.</li>
+
+        <li>Verify sender identity.</li>
+
+      </ul>
+
+    </div>
+
+  </article>
+
+  <!-- CARD 2 -->
+
+  <article class="card" data-term="malware">
+
+    <button class="card-toggle">
+
+      <h3>Malware</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      <p>Software that harms devices.</p>
+
+      <ul><li>Use antivirus.</li></ul>
+
+    </div>
+
+  </article>
+
+  <!-- CARD 3 -->
+
+  <article class="card" data-term="ransomware">
+
+    <button class="card-toggle">
+
+      <h3>Ransomware</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      <p>Locks files and demands money.</p>
+
+    </div>
+
+  </article>
+
+  <!-- CARD 4 -->
+
+  <article class="card" data-term="firewall">
+
+    <button class="card-toggle">
+
+      <h3>Firewall</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Blocks harmful traffic.
+
+    </div>
+
+  </article>
+
+  <!-- CARD 5 -->
+
+  <article class="card" data-term="vpn">
+
+    <button class="card-toggle">
+
+      <h3>VPN</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Encrypts internet connection.
+
+    </div>
+
+  </article>
+
+  <!-- CARD 6 -->
+
+  <article class="card" data-term="2fa">
+
+    <button class="card-toggle">
+
+      <h3>Two-Factor Authentication</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Extra login protection.
+
+    </div>
+
+  </article>
+
+  <!-- CARD 7 -->
+
+  <article class="card" data-term="encryption">
+
+    <button class="card-toggle">
+
+      <h3>Encryption</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Makes data unreadable.
+
+    </div>
+
+  </article>
+
+  <!-- CARD 8 -->
+
+  <article class="card" data-term="social engineering">
+
+    <button class="card-toggle">
+
+      <h3>Social Engineering</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Tricking users to get information.
+
+    </div>
+
+  </article>
+
+  <!-- CARD 9 -->
+
+  <article class="card" data-term="password manager">
+
+    <button class="card-toggle">
+
+      <h3>Password Manager</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Stores secure passwords.
+
+    </div>
+
+  </article>
+
+  <!-- CARD 10 -->
+
+  <article class="card" data-term="public wifi">
+
+    <button class="card-toggle">
+
+      <h3>Public Wi-Fi Risk</h3><span class="chev">▶</span>
+
+    </button>
+
+    <div class="card-body" hidden>
+
+      Public Wi-Fi can leak your data.
+
+    </div>
+
+  </article>
+
+</section>
+
+</main>
+
+<!-- PRECAUTIONS SECTION -->
+
+<div class="precautions">
+
+  <h2>Cyber Safety Precautions</h2>
+
+  <ul>
+
+    <li>Use strong & unique passwords.</li>
+
+    <li>Never share personal info online.</li>
+
+    <li>Enable Two-Factor Authentication.</li>
+
+    <li>Avoid unknown links & downloads.</li>
+
+    <li>Update your apps and system.</li>
+
+    <li>Avoid strangers online.</li>
+
+    <li>Log out from shared devices.</li>
+
+    <li>Think before posting anything.</li>
+
+  </ul>
+
+</div>
+
+<!-- UPDATED CREDIT HERE -->
+
+<footer class="site-footer">
+
+  Designed by Drishti Singh
+
+</footer>
+
+<script>
+
+// TITLE TYPING
+
+const text = "Cyber Safety Awareness";
+
+let i = 0;
+
+function typing() {
+
+  if (i < text.length) {
+
+    document.querySelector("#title").textContent += text.charAt(i);
+
+    i++;
+
+    setTimeout(typing, 60);
+
+  }
+
+}
+
+typing();
+
+// ACCORDION
+
+document.querySelectorAll(".card-toggle").forEach(btn => {
+
+  btn.addEventListener("click", () => {
+
+    const card = btn.closest(".card");
+
+    const body = card.querySelector(".card-body");
+
+    card.classList.toggle("expanded");
+
+    body.hidden = !body.hidden;
+
+  });
+
+});
+
+// SEARCH
+
+const search = document.getElementById("search");
+
+search.addEventListener("input", () => {
+
+  const q = search.value.toLowerCase();
+
+  document.querySelectorAll(".card").forEach(card => {
+
+    card.style.display = card.dataset.term.toLowerCase().includes(q) ? "" : "none";
+
+  });
+
+});
+
+document.getElementById("clear").onclick = () => (search.value = "");
+
+// MODE TOGGLE
+
+document.getElementById("modeToggle").onclick = () =>
+
+  document.body.classList.toggle("light-mode");
+
+// PARTICLES
+
+const canvas = document.getElementById("particles");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+canvas.width = innerWidth;
+
+canvas.height = innerHeight;
+
+for (let i = 0; i < 60; i++) {
+
+  particles.push({
+
+    x: Math.random() * canvas.width,
+
+    y: Math.random() * canvas.height,
+
+    r: Math.random() * 3 + 1,
+
+    dx: (Math.random() - .5) * .8,
+
+    dy: (Math.random() - .5) * .8
+
+  });
+
+}
+
+function animate() {
+
+  requestAnimationFrame(animate);
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach(p => {
+
+    ctx.beginPath();
+
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+
+    ctx.fillStyle = "#00eaff";
+
+    ctx.fill();
+
+    p.x += p.dx;
+
+    p.y += p.dy;
+
+    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+
+    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+  });
+
+}
+
+animate();
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
